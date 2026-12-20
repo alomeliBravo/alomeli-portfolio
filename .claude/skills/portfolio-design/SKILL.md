@@ -45,12 +45,13 @@ metadata:
 - Stack tags: pequeños, discretos, agrupados al fondo de la card
 
 ### Paleta de este portfolio
-- Acento: morado (`var(--accent-regular)`)
-- Texto principal: casi blanco (`var(--gray-0)`)
-- Texto secundario: gris medio (`var(--gray-300)`)
-- Texto terciario / fechas: gris suave (`var(--gray-400)`)
-- Bordes: `var(--gray-800)`
-- Fondos de card: `var(--gradient-subtle)`
+- Fondo: `var(--bg)`, carbón en tema oscuro
+- Texto principal: `var(--ink)`
+- Texto secundario y fechas: `var(--soft)`
+- Bordes: `var(--line)`
+- Acento rosa para links y línea de tiempo: `var(--accent)`
+- Celeste solo para el trabajo actual: `var(--highlight)`
+- Sin imágenes, diagramas, tarjetas ni degradados
 
 ### Spacing system
 - Usar el sistema de gap del proyecto: `gap-2`, `gap-4`, `gap-8`, `gap-20`
@@ -58,10 +59,9 @@ metadata:
 - Padding de cards: `1.5rem` mobile, `2rem` desktop
 
 ### Typography
-- Títulos de sección: `var(--text-xl)` con `color: var(--gray-0)`
-- Texto de cuerpo: `var(--text-md)` con `line-height: 1.7`
-- Labels / metadata (fechas, empresa): `var(--text-sm)` con `color: var(--gray-400)`
-- Tags de stack: `var(--text-xs)` o `var(--text-sm)`
+- Títulos de sección: `var(--text-lg)`, peso 500
+- Texto de cuerpo: `var(--text-base)`
+- Fechas y tecnologías: clase `.soft`
 
 ## Component Patterns
 

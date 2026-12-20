@@ -1,32 +1,39 @@
 # CLAUDE.md
 
 ## Proyecto
-Portfolio personal de desarrollador Jr backend/fullstack.
-Stack: Astro + Tailwind CSS.
+Portfolio personal one page de Angel Lomelí, desarrollador backend Java.
+Stack: Astro + CSS con variables (Tailwind no está instalado).
 
 ## Comandos
 - `npm run dev` — servidor en localhost:4321
 - `npm run build` — build de producción
 - `npm run preview` — preview del build
 
-## Secciones del sitio
-1. Hero — nombre, rol (Jr Backend/Fullstack), links a GitHub y LinkedIn
-2. Proyectos — 4 tarjetas (ver abajo)
-3. Stack técnico — agrupado por categoría
-4. Sobre mí — breve, enfocado en qué tipo de trabajo busco
-5. Contacto — email + links
+## Secciones del sitio (una sola página)
+1. Intro — nombre, puesto actual, email con botón de copiar, GitHub y LinkedIn
+2. Sobre mí
+3. Experiencia — línea de tiempo, el primer ítem es el trabajo actual
+4. Proyectos
+5. Stack
+6. Formación
+
+## Dónde se edita cada cosa
+- Experiencia, proyectos y contacto: `src/data/profile.ts`
+- Resto de los textos (EN y ES): `src/i18n/ui.ts`
+- Colores y tipografía: `src/styles/global.css`
 
 ## Proyectos (en orden de importancia)
-1. Sistema de gestión de préstamos (NestJS, PostgreSQL, Redis, Docker, AWS S3, arquitectura hexagonal) — proyecto freelance, mostrar con capturas y diagrama, sin código
+1. Sistema de gestión de préstamos (NestJS, PostgreSQL, Redis, Docker, AWS S3, arquitectura hexagonal) — proyecto freelance, repositorio privado, sin capturas ni diagramas
 2. API de órdenes (Java, Spring Boot, JUnit, MockMVC, SOLID)
 3. API de subastas (Java, Spark, WebSockets, Mustache)
 4. API de restaurantes (Node.js, Express, MongoDB)
 
 ## Convenciones
 - El sitio es bilingüe: inglés por defecto (`/`), español en `/es/`
-- Tailwind para estilos, sin CSS custom salvo necesidad
-- Excepción justificada global: TODOS los componentes del proyecto usan bloques `<style>` con CSS variables del tema (`var(--gray-*)`, `var(--accent-*)`, `var(--font-*)`, `var(--text-*)`) porque Tailwind no está configurado con las variables del design system del template. Migrar a Tailwind requeriría configurar todas las variables en `tailwind.config.js`, lo cual está fuera del scope del proyecto. Las clases de Tailwind (`gap-*`, `lg:gap-*`) se usan donde aplican para layout/spacing.
-- Excepción justificada: `Icon.astro` usa `style` inline para pasar `--size` como CSS custom property, ya que no es posible con Tailwind utilities.
+- Español de México, con tuteo: sin voseo ni modismos argentinos en los textos del sitio
+- Estilos: bloques `<style>` por componente con las variables de `global.css` (`--bg`, `--ink`, `--soft`, `--line`, `--accent`, `--highlight`, `--text-*`)
+- Diseño de una columna de texto, sin imágenes, tarjetas, degradados ni logos
+- Excepción justificada: `Icon.astro` usa `style` inline para pasar `--size` como CSS custom property, ya que el tamaño llega como prop.
 - Componentes Astro (.astro), no React
 - Mobile-first
 

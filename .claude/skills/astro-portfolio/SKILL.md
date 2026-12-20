@@ -42,7 +42,7 @@ metadata:
 - Botones con `aria-label` cuando no tienen texto visible
 
 ### Textos del sitio
-- TODO en español (Rioplatense está bien, pero consistente)
+- Bilingüe: inglés y español de México, con tuteo (sin voseo ni modismos argentinos)
 - Tono profesional pero directo — sin marketing vacío
 
 ## What NOT to Do

@@ -1,0 +1,28 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const groups = [
+	{ label: 'Backend', items: 'Java, Spring Boot, Node.js, NestJS, Express, TypeScript' },
+	{ label: t('stack.data'), items: 'PostgreSQL, MySQL, MongoDB, Redis' },
+	{ label: 'Testing', items: 'JUnit, MockMvc, Mockito, Cucumber, Jest, Playwright' },
+	{ label: t('stack.tools'), items: 'Docker, AWS S3, Git' },
+	{ label: 'Frontend', items: 'Angular, JavaScript' },
+];
+---
+
+<section id="stack" class="section">
+	<h2>{t('stack.title')}</h2>
+	<dl class="facts">
+		{
+			groups.map(({ label, items }) => (
+				<div>
+					<dt>{label}</dt>
+					<dd>{items}</dd>
+				</div>
+			))
+		}
+	</dl>
+</section>

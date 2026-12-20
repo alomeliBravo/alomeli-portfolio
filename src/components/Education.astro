@@ -1,0 +1,47 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const certificates = 'https://udemy-certificate.s3.amazonaws.com/pdf';
+const courses = [
+	{ name: 'NestJS', href: `${certificates}/UC-1efdc393-cc63-4848-830a-0e5da278df91.pdf` },
+	{
+		name: t('education.course.solid'),
+		href: `${certificates}/UC-e9824fb6-6824-461a-ac27-9c7fabb4d7f7.pdf`,
+	},
+	{ name: 'PostgreSQL', href: `${certificates}/UC-fd49f1fe-3b67-4f48-a0c2-914e364df247.pdf` },
+	{ name: 'JavaScript', href: `${certificates}/UC-6b7d6c43-0ac8-43b8-a6c5-96041ac36bf3.pdf` },
+];
+---
+
+<section id="education" class="section">
+	<h2>{t('education.title')}</h2>
+	<h3>{t('education.degree')}</h3>
+	<p>Universidad Politécnica de Sinaloa, 2022 – 2025</p>
+	<dl class="facts">
+		<div>
+			<dt>{t('education.courses')}</dt>
+			<dd class="courses">
+				{courses.map(({ name, href }) => <a href={href}>{name}</a>)}
+			</dd>
+		</div>
+		<div>
+			<dt>{t('education.languages')}</dt>
+			<dd>{t('education.languages.value')}</dd>
+		</div>
+	</dl>
+</section>
+
+<style>
+	dl {
+		margin-top: 0.875rem;
+	}
+
+	.courses {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 1.125rem;
+	}
+</style>

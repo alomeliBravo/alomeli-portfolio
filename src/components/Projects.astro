@@ -1,0 +1,41 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { projects } from '../data/profile';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="projects" class="section">
+	<h2>{t('projects.title')}</h2>
+	<ul>
+		{
+			projects.map(({ name, context, summary, tech, repo, note }) => (
+				<li>
+					<h3>
+						{repo ? <a href={repo}>{name[lang]}</a> : name[lang]}
+						{context && <span class="soft">{context[lang]}</span>}
+					</h3>
+					<p>{summary[lang]}</p>
+					<p class="soft">
+						{note ? `${tech}. ${note[lang]}` : tech}
+					</p>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	li + li {
+		margin-top: 1.875rem;
+	}
+
+	h3 span {
+		font-weight: 400;
+	}
+
+	p {
+		margin-top: 0.25rem;
+	}
+</style>

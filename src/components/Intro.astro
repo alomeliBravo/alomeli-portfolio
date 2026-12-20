@@ -1,0 +1,63 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { contact } from '../data/profile';
+import CopyEmail from './CopyEmail.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<header>
+	<h1>Angel Lomelí</h1>
+	<p class="role">{t('intro.role')} <span>Capgemini Engineering</span></p>
+	<div class="links">
+		<div class="email">
+			<a href={`mailto:${contact.email}`}>{contact.email}</a>
+			<CopyEmail />
+		</div>
+		<a href={contact.github}>GitHub</a>
+		<a href={contact.linkedin}>LinkedIn</a>
+	</div>
+</header>
+
+<section id="about" class="about">
+	<h2>{t('about.title')}</h2>
+	<p>{t('about.p1')}</p>
+	<p>{t('about.p2')}</p>
+</section>
+
+<style>
+	header {
+		padding-top: 3.5rem;
+	}
+
+	h1 {
+		font-size: clamp(2.125rem, 6vw, 2.75rem);
+		font-weight: 700;
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+	}
+
+	.role {
+		margin-block: 0.5rem 0.75rem;
+		font-size: var(--text-md);
+	}
+
+	.role span {
+		color: var(--highlight);
+		font-weight: 500;
+	}
+
+	.email {
+		display: flex;
+		align-items: center;
+	}
+
+	.about {
+		padding-top: 2.5rem;
+	}
+
+	.about p + p {
+		margin-top: 1rem;
+	}
+</style>

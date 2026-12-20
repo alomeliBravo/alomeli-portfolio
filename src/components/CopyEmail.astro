@@ -1,0 +1,88 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { contact } from '../data/profile';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<copy-email data-email={contact.email} data-done={t('copy.done')} data-error={t('copy.error')}>
+	<button type="button" aria-label={t('copy.label')} title={t('copy.label')}>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<g class="copy">
+				<rect x="9" y="9" width="11" height="11" rx="2"></rect>
+				<path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"></path>
+			</g>
+			<path class="check" d="M5 12.5l4.5 4.5L19 7.5"></path>
+		</svg>
+	</button>
+	<span role="status" class="soft"></span>
+</copy-email>
+
+<style>
+	copy-email {
+		display: flex;
+		align-items: center;
+	}
+
+	button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		color: var(--soft);
+	}
+
+	button:hover,
+	.done button {
+		color: var(--accent);
+	}
+
+	svg {
+		width: 1.1875rem;
+		height: 1.1875rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.check,
+	.done .copy {
+		display: none;
+	}
+
+	.done .check {
+		display: inline;
+	}
+</style>
+
+<script>
+	class CopyEmail extends HTMLElement {
+		connectedCallback() {
+			const status = this.querySelector('[role="status"]')!;
+			let timer: number | undefined;
+
+			this.querySelector('button')!.addEventListener('click', async () => {
+				const { email = '', done = '', error = '' } = this.dataset;
+				let copied = true;
+				try {
+					await navigator.clipboard.writeText(email);
+				} catch {
+					copied = false;
+				}
+				this.classList.toggle('done', copied);
+				status.textContent = copied ? done : error;
+
+				window.clearTimeout(timer);
+				timer = window.setTimeout(() => {
+					this.classList.remove('done');
+					status.textContent = '';
+				}, 1800);
+			});
+		}
+	}
+	customElements.define('copy-email', CopyEmail);
+</script>

@@ -1,15 +1,15 @@
 # Angel Lomelí — Portfolio
 
-Portfolio personal de Angel Lomelí, desarrollador Jr Backend / Fullstack.
+Portfolio personal one page de Angel Lomelí, desarrollador backend Java.
 
-Construido con Astro + Tailwind CSS. Bilingüe (EN / ES).
+Construido con Astro. Bilingüe (EN / ES).
 
 **Live:** https://alomeliBravo.github.io/alomeli-portfolio/
 
 ## Stack
 
 - Framework: Astro
-- Estilos: Tailwind CSS + CSS custom properties
+- Estilos: CSS con custom properties
 - i18n: inglés por defecto (`/`), español en `/es/`
 - Deploy: GitHub Pages
 
